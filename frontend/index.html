@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-accent="orange">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTech Center | Gestão Automotiva &amp; DW</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Mobile Header (visível em telas menores) -->
+  <header class="mobile-header">
+    <button id="btn-menu-toggle" class="icon-btn" aria-label="Abrir menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="23" stroke="currentColor" stroke-width="3" stroke-dasharray="20 7" stroke-linecap="round"/>
+          <path d="M19.5 42.5L26.8 21.5H31.2L38.5 42.5H34.1L32.6 37.9H25.4L23.9 42.5H19.5ZM26.5 34.2H31.5L29 26.3L26.5 34.2Z" fill="#FFFFFF"/>
+          <path d="M35 21.5H46.5V25.2H42.7V42.5H38.8V25.2H35V21.5Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-title">AutoTech <span>Center</span></div>
+    </div>
+    <div class="live-dot-mobile" title="Sincronizado a cada 10s">
+      <span class="pulse-dot"></span>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <!-- Menu Lateral (Sidebar) -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="23" stroke="currentColor" stroke-width="3" stroke-dasharray="20 7" stroke-linecap="round"/>
+              <path d="M19.5 42.5L26.8 21.5H31.2L38.5 42.5H34.1L32.6 37.9H25.4L23.9 42.5H19.5ZM26.5 34.2H31.5L29 26.3L26.5 34.2Z" fill="#FFFFFF"/>
+              <path d="M35 21.5H46.5V25.2H42.7V42.5H38.8V25.2H35V21.5Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">AutoTech <span>Center</span></div>
+            <div class="brand-subtitle">Gestão Automotiva</div>
+          </div>
+        </div>
+        <button id="btn-menu-close" class="icon-btn mobile-only" aria-label="Fechar menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-tab="tab-dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-kanban">
+          <i class="fa-solid fa-table-columns"></i>
+          <span>Pátio &amp; OS</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-veiculos">
+          <i class="fa-solid fa-car-side"></i>
+          <span>Veículos</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-clientes">
+          <i class="fa-solid fa-users"></i>
+          <span>Clientes</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-pecas">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Peças</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-servicos">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          <span>Serviços</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="appearance-box">
+          <div class="appearance-row">
+            <span class="appearance-label">Tema</span>
+            <button id="btn-theme-toggle" class="theme-toggle-btn" title="Alternar tema claro/escuro">
+              <i id="theme-icon" class="fa-solid fa-moon"></i>
+              <span id="theme-label">Escuro</span>
+            </button>
+          </div>
+          <div class="appearance-row">
+            <span class="appearance-label">Destaque</span>
+            <div class="accent-switcher" role="group" aria-label="Cor de destaque">
+              <button class="accent-dot accent-orange active" data-accent-choice="orange" title="Laranja"></button>
+              <button class="accent-dot accent-blue" data-accent-choice="blue" title="Azul Elétrico"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-badge" title="Atualização automática a cada 10s">
+          <span class="pulse-dot"></span>
+          <span id="live-indicator-text">Ao vivo (10s)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <main class="main-content">
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-pane active">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title"><i class="fa-solid fa-gauge-high"></i> Dashboard Operacional</h1>
+            <p class="section-subtitle">Visão em tempo real do pátio, ordens de serviço e faturamento</p>
+          </div>
+          <div class="header-actions">
+            <button id="btn-run-etl" class="btn btn-secondary">
+              <i class="fa-solid fa-rotate"></i> Sincronizar DW (ETL)
+            </button>
+            <button id="btn-refresh-dashboard" class="btn btn-primary">
+              <i class="fa-solid fa-arrows-rotate"></i> Atualizar
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-accent">
+            <div class="kpi-icon"><i class="fa-solid fa-car-rear"></i></div>
+            <div class="kpi-info">
+              <h3>Veículos no Pátio</h3>
+              <div id="kpi-veiculos-patio" class="kpi-value">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-yellow">
+            <div class="kpi-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="kpi-info">
+              <h3>Aguardando</h3>
+              <div id="kpi-os-aguardando" class="kpi-value">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <div class="kpi-info">
+              <h3>Em Manutenção</h3>
+              <div id="kpi-os-manutencao" class="kpi-value">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-green">
+            <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="kpi-info">
+              <h3>Finalizadas</h3>
+              <div id="kpi-os-finalizado" class="kpi-value">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div class="kpi-info">
+              <h3>Total em Orçamentos</h3>
+              <div id="kpi-valor-total" class="kpi-value">R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Relatórios Star Schema (Data Warehouse) -->
+        <div class="subsection-header">
+          <h2><i class="fa-solid fa-chart-column"></i> Análise de Peças, Serviços &amp; Faturamento (DW)</h2>
+          <p>Gráficos alimentados pelas novas consultas dimensionais em <code>dw.fato_item_os</code>.</p>
+        </div>
+
+        <div class="charts-grid">
+          <div class="dw-card chart-card">
+            <div class="dw-card-header">
+              <h4><i class="fa-solid fa-boxes-stacked"></i> Peças Mais Vendidas</h4>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-pecas"></canvas>
+            </div>
+          </div>
+
+          <div class="dw-card chart-card">
+            <div class="dw-card-header">
+              <h4><i class="fa-solid fa-screwdriver-wrench"></i> Serviços Mais Realizados</h4>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-servicos"></canvas>
+            </div>
+          </div>
+
+          <div class="dw-card chart-card chart-wide">
+            <div class="dw-card-header">
+              <h4><i class="fa-solid fa-sack-dollar"></i> Faturamento Mensal: Peças vs. Serviços</h4>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-faturamento-tipo"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection-header">
+          <h2><i class="fa-solid fa-database"></i> Inteligência Analítica (Data Warehouse)</h2>
+          <p>Consultas agregadas diretamente no esquema dimensional <code>dw</code>.</p>
+        </div>
+
+        <div class="dw-grid">
+          <div class="dw-card">
+            <div class="dw-card-header">
+              <h4><i class="fa-solid fa-calendar-days"></i> Orçamento por Mês</h4>
+            </div>
+            <div class="table-container">
+              <table id="table-dw-mes">
+                <thead>
+                  <tr>
+                    <th>Mês/Ano</th>
+                    <th>Qtd OS</th>
+                    <th>Total Orçado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="3" class="table-empty"><i class="fa-solid fa-spinner fa-spin"></i> Carregando dados do DW...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dw-card">
+            <div class="dw-card-header">
+              <h4><i class="fa-solid fa-chart-simple"></i> Distribuição &amp; Permanência</h4>
+            </div>
+            <div class="table-container">
+              <table id="table-dw-status">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Qtd OS</th>
+                    <th>Média Dias Pátio</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="3" class="table-empty"><i class="fa-solid fa-spinner fa-spin"></i> Carregando dados do DW...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dw-card">
+            <div class="dw-card-header">
+              <h4><i class="fa-solid fa-ranking-star"></i> Top 5 Clientes</h4>
+            </div>
+            <div class="table-container">
+              <table id="table-dw-clientes">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>OS</th>
+                    <th>Total Gasto</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="3" class="table-empty"><i class="fa-solid fa-spinner fa-spin"></i> Carregando dados do DW...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PÁTIO & ORDENS DE SERVIÇO (KANBAN) -->
+      <section id="tab-kanban" class="tab-pane">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title"><i class="fa-solid fa-wrench"></i> Controle de Pátio &amp; OS</h1>
+            <p class="section-subtitle">Arraste e solte os cards entre as colunas para atualizar o status no banco</p>
+          </div>
+          <button id="btn-nova-os" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Nova Ordem de Serviço
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="filtro-os" class="form-control" placeholder="Buscar por placa, veículo, cliente ou descrição...">
+          </div>
+          <select id="filtro-os-status" class="form-control filter-select">
+            <option value="">Todos os Status</option>
+            <option value="Aguardando">Aguardando</option>
+            <option value="Em Manutenção">Em Manutenção</option>
+            <option value="Finalizado">Finalizado</option>
+          </select>
+        </div>
+
+        <div id="kanban-loading" class="loading-bar" style="display: none;">
+          <i class="fa-solid fa-spinner fa-spin"></i> Sincronizando ordens de serviço...
+        </div>
+
+        <!-- Quadro Kanban -->
+        <div class="kanban-board">
+          <div class="kanban-col col-aguardando" data-status="Aguardando">
+            <div class="kanban-col-header">
+              <span><i class="fa-solid fa-clock"></i> Aguardando</span>
+              <span id="count-aguardando" class="kanban-count">0</span>
+            </div>
+            <div id="kanban-col-aguardando" class="kanban-cards" data-status="Aguardando"></div>
+          </div>
+
+          <div class="kanban-col col-manutencao" data-status="Em Manutenção">
+            <div class="kanban-col-header">
+              <span><i class="fa-solid fa-gears"></i> Em Manutenção</span>
+              <span id="count-manutencao" class="kanban-count">0</span>
+            </div>
+            <div id="kanban-col-manutencao" class="kanban-cards" data-status="Em Manutenção"></div>
+          </div>
+
+          <div class="kanban-col col-finalizado" data-status="Finalizado">
+            <div class="kanban-col-header">
+              <span><i class="fa-solid fa-circle-check"></i> Finalizado</span>
+              <span id="count-finalizado" class="kanban-count">0</span>
+            </div>
+            <div id="kanban-col-finalizado" class="kanban-cards" data-status="Finalizado"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: VEÍCULOS -->
+      <section id="tab-veiculos" class="tab-pane">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title"><i class="fa-solid fa-car"></i> Veículos Cadastrados</h1>
+            <p class="section-subtitle">Frota vinculada aos proprietários da AutoTech Center</p>
+          </div>
+          <button id="btn-novo-veiculo" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Novo Veículo
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="filtro-veiculo" class="form-control" placeholder="Buscar por placa, marca, modelo ou proprietário...">
+          </div>
+          <select id="filtro-veiculo-cliente" class="form-control filter-select">
+            <option value="">Todos os Clientes</option>
+          </select>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Placa</th>
+                <th>Veículo / Modelo</th>
+                <th>Ano</th>
+                <th>Cor</th>
+                <th>Proprietário</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-veiculos">
+              <tr><td colspan="6" class="table-empty"><i class="fa-solid fa-spinner fa-spin"></i> Carregando veículos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: CLIENTES -->
+      <section id="tab-clientes" class="tab-pane">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title"><i class="fa-solid fa-users"></i> Clientes &amp; Proprietários</h1>
+            <p class="section-subtitle">Base cadastral de clientes e empresas parceiras</p>
+          </div>
+          <button id="btn-novo-cliente" class="btn btn-primary">
+            <i class="fa-solid fa-user-plus"></i> Novo Cliente
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="filtro-cliente" class="form-control" placeholder="Buscar por nome, CPF/CNPJ, telefone ou e-mail...">
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CPF / CNPJ</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-clientes">
+              <tr><td colspan="6" class="table-empty"><i class="fa-solid fa-spinner fa-spin"></i> Carregando clientes...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: PEÇAS -->
+      <section id="tab-pecas" class="tab-pane">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title"><i class="fa-solid fa-boxes-stacked"></i> Catálogo de Peças</h1>
+            <p class="section-subtitle">Controle de estoque, códigos e preços de venda</p>
+          </div>
+          <button id="btn-nova-peca" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Nova Peça
+          </button>
+        </div>
+
+        <div id="pecas-estoque-alerta" class="stock-alert-banner" style="display: none;">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span id="pecas-estoque-alerta-texto"></span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="filtro-peca" class="form-control" placeholder="Buscar por nome ou código da peça...">
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nome da Peça</th>
+                <th>Preço de Venda</th>
+                <th>Estoque</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-pecas">
+              <tr><td colspan="6" class="table-empty"><i class="fa-solid fa-spinner fa-spin"></i> Carregando peças...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 6: SERVIÇOS -->
+      <section id="tab-servicos" class="tab-pane">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title"><i class="fa-solid fa-screwdriver-wrench"></i> Catálogo de Serviços</h1>
+            <p class="section-subtitle">Tabela padrão de mão de obra e diagnósticos</p>
+          </div>
+          <button id="btn-novo-servico" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Novo Serviço
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="filtro-servico" class="form-control" placeholder="Buscar serviço por nome ou descrição...">
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome do Serviço</th>
+                <th>Descrição</th>
+                <th>Preço</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-servicos">
+              <tr><td colspan="5" class="table-empty"><i class="fa-solid fa-spinner fa-spin"></i> Carregando serviços...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: CLIENTE (Criar / Editar) -->
+  <div id="modal-cliente" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-cliente-title">Novo Cliente</h3>
+        <button class="modal-close" data-close="modal-cliente" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-cliente" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="cliente-id">
+          <div id="cliente-form-error" class="form-alert" style="display:none;"></div>
+          <div class="form-group">
+            <label for="cliente-nome">Nome Completo / Razão Social *</label>
+            <input type="text" id="cliente-nome" class="form-control" required minlength="3" placeholder="Ex: Carlos Eduardo Silva">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cliente-cpf">CPF / CNPJ *</label>
+              <input type="text" id="cliente-cpf" class="form-control" required minlength="11" placeholder="Ex: 123.456.789-00">
+            </div>
+            <div class="form-group">
+              <label for="cliente-telefone">Telefone / WhatsApp *</label>
+              <input type="text" id="cliente-telefone" class="form-control" required minlength="8" placeholder="Ex: (11) 98765-4321">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cliente-email">E-mail</label>
+            <input type="email" id="cliente-email" class="form-control" placeholder="cliente@email.com">
+          </div>
+
+          <div id="cliente-veiculo-toggle-wrapper" class="optional-subform">
+            <label class="checkbox-toggle">
+              <input type="checkbox" id="cliente-incluir-veiculo">
+              <span><i class="fa-solid fa-car-side"></i> Cadastrar veículo para este cliente agora</span>
+            </label>
+            <div id="cliente-veiculo-fields" style="display:none; margin-top: 0.9rem;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cliente-veic-placa">Placa *</label>
+                  <input type="text" id="cliente-veic-placa" class="form-control" minlength="7" maxlength="10" placeholder="Ex: ABC1D23" style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                  <label for="cliente-veic-marca">Marca / Montadora *</label>
+                  <input type="text" id="cliente-veic-marca" class="form-control" placeholder="Ex: Toyota">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cliente-veic-modelo">Modelo *</label>
+                <input type="text" id="cliente-veic-modelo" class="form-control" placeholder="Ex: Corolla 2.0 XEi">
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="cliente-veic-ano">Ano Fabricação *</label>
+                  <input type="number" id="cliente-veic-ano" class="form-control" min="1950" max="2050" value="2023">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="cliente-veic-cor">Cor *</label>
+                  <input type="text" id="cliente-veic-cor" class="form-control" placeholder="Ex: Prata">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-cliente">Cancelar</button>
+          <button type="submit" id="btn-salvar-cliente" class="btn btn-primary">Salvar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VEÍCULO (Criar / Editar) -->
+  <div id="modal-veiculo" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-veiculo-title">Novo Veículo</h3>
+        <button class="modal-close" data-close="modal-veiculo" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-veiculo" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="veiculo-id">
+          <div id="veiculo-form-error" class="form-alert" style="display:none;"></div>
+          <div class="form-group">
+            <label for="veiculo-cliente-id">Proprietário (Cliente) *</label>
+            <select id="veiculo-cliente-id" class="form-control" required>
+              <option value="">Selecione o proprietário...</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="veiculo-placa">Placa *</label>
+              <input type="text" id="veiculo-placa" class="form-control" required minlength="7" maxlength="10" placeholder="Ex: ABC1D23" style="text-transform: uppercase;">
+            </div>
+            <div class="form-group">
+              <label for="veiculo-marca">Marca / Montadora *</label>
+              <input type="text" id="veiculo-marca" class="form-control" required placeholder="Ex: Toyota">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="veiculo-modelo">Modelo *</label>
+            <input type="text" id="veiculo-modelo" class="form-control" required placeholder="Ex: Corolla 2.0 XEi">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="veiculo-ano">Ano Fabricação *</label>
+              <input type="number" id="veiculo-ano" class="form-control" required min="1950" max="2050" value="2023">
+            </div>
+            <div class="form-group">
+              <label for="veiculo-cor">Cor *</label>
+              <input type="text" id="veiculo-cor" class="form-control" required placeholder="Ex: Prata">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-veiculo">Cancelar</button>
+          <button type="submit" id="btn-salvar-veiculo" class="btn btn-primary">Salvar Veículo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ORDEM DE SERVIÇO (Criar / Editar) -->
+  <div id="modal-os" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-os-title">Nova Ordem de Serviço</h3>
+        <button class="modal-close" data-close="modal-os" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-os" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="os-id">
+          <div id="os-form-error" class="form-alert" style="display:none;"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="os-cliente-id">Cliente (Proprietário)</label>
+              <select id="os-cliente-id" class="form-control">
+                <option value="">Todos os Clientes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="os-veiculo-id">Veículo *</label>
+              <select id="os-veiculo-id" class="form-control" required>
+                <option value="">Selecione o veículo...</option>
+              </select>
+            </div>
+          </div>
+          <div id="os-itens-iniciais-group" class="optional-subform" style="margin-bottom: 1rem;">
+            <div class="form-group">
+              <label for="os-servico-id"><i class="fa-solid fa-screwdriver-wrench"></i> Serviço a ser feito</label>
+              <select id="os-servico-id" class="form-control">
+                <option value="">Nenhum serviço selecionado (opcional)</option>
+              </select>
+            </div>
+            <label class="checkbox-toggle">
+              <input type="checkbox" id="os-usar-peca">
+              <span><i class="fa-solid fa-boxes-stacked"></i> Vai utilizar alguma peça?</span>
+            </label>
+            <div id="os-peca-fields" style="display:none; margin-top: 0.75rem;">
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="os-peca-id">Peça *</label>
+                  <select id="os-peca-id" class="form-control">
+                    <option value="">Selecione a peça...</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="os-peca-qtd">Quantidade *</label>
+                  <input type="number" id="os-peca-qtd" class="form-control" min="1" step="1" value="1">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="os-status">Status</label>
+              <select id="os-status" class="form-control">
+                <option value="Aguardando">Aguardando</option>
+                <option value="Em Manutenção">Em Manutenção</option>
+                <option value="Finalizado">Finalizado</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="os-valor">Valor Orçado (R$) *</label>
+              <input type="number" step="0.01" id="os-valor" class="form-control" required min="0" placeholder="0.00">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="os-descricao">Descrição Detalhada do Serviço *</label>
+            <textarea id="os-descricao" class="form-control" rows="4" required minlength="5" placeholder="Descreva os serviços e diagnósticos a realizar..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-os">Cancelar</button>
+          <button type="submit" id="btn-salvar-os" class="btn btn-primary">Salvar OS</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- MODAL: PEÇA (Criar / Editar) -->
+  <div id="modal-peca" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-peca-title">Nova Peça</h3>
+        <button class="modal-close" data-close="modal-peca" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-peca" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="peca-id">
+          <div id="peca-form-error" class="form-alert" style="display:none;"></div>
+          <div class="form-group">
+            <label for="peca-nome">Nome da Peça *</label>
+            <input type="text" id="peca-nome" class="form-control" required placeholder="Ex: Filtro de óleo">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="peca-codigo">Código Único *</label>
+              <input type="text" id="peca-codigo" class="form-control" required placeholder="Ex: PEC-FIL-001" style="text-transform: uppercase;">
+            </div>
+            <div class="form-group">
+              <label for="peca-preco">Preço de Venda (R$) *</label>
+              <input type="number" step="0.01" min="0" id="peca-preco" class="form-control" required placeholder="0.00">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="peca-estoque">Quantidade em Estoque *</label>
+            <input type="number" min="0" step="1" id="peca-estoque" class="form-control" required value="0">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-peca">Cancelar</button>
+          <button type="submit" id="btn-salvar-peca" class="btn btn-primary">Salvar Peça</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SERVIÇO (Criar / Editar) -->
+  <div id="modal-servico" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-servico-title">Novo Serviço</h3>
+        <button class="modal-close" data-close="modal-servico" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-servico" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="servico-id">
+          <div id="servico-form-error" class="form-alert" style="display:none;"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="servico-nome">Nome do Serviço *</label>
+              <input type="text" id="servico-nome" class="form-control" required placeholder="Ex: Troca de óleo">
+            </div>
+            <div class="form-group">
+              <label for="servico-preco">Preço Padrão (R$) *</label>
+              <input type="number" step="0.01" min="0" id="servico-preco" class="form-control" required placeholder="0.00">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="servico-descricao">Descrição</label>
+            <textarea id="servico-descricao" class="form-control" rows="3" placeholder="Detalhes do serviço executado..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-servico">Cancelar</button>
+          <button type="submit" id="btn-salvar-servico" class="btn btn-primary">Salvar Serviço</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ITENS DA ORDEM DE SERVIÇO -->
+  <div id="modal-itens-os" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-itens-os-title">Itens da Ordem de Serviço</h3>
+          <div id="modal-itens-os-subtitle" style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+        <button class="modal-close" data-close="modal-itens-os" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="itens-os-id">
+        <div id="itens-os-error" class="form-alert" style="display:none;"></div>
+
+        <!-- Formulário de Inclusão de Item -->
+        <form id="form-item-os" class="item-add-box" novalidate>
+          <div class="item-add-grid">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="item-tipo">Tipo</label>
+              <select id="item-tipo" class="form-control">
+                <option value="PECA">Peça</option>
+                <option value="SERVICO">Serviço</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="item-catalogo-id">Item do Catálogo *</label>
+              <select id="item-catalogo-id" class="form-control" required>
+                <option value="">Selecione...</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="item-quantidade">Qtd *</label>
+              <input type="number" id="item-quantidade" class="form-control" min="1" step="1" value="1" required>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="submit" id="btn-add-item-os" class="btn btn-primary" style="width:100%;">
+                <i class="fa-solid fa-plus"></i> Adicionar
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Lista de Itens -->
+        <div class="table-container" style="margin-top: 1rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Descrição</th>
+                <th>Preço Unit.</th>
+                <th>Qtd</th>
+                <th>Subtotal</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-itens-os">
+              <tr><td colspan="6" class="table-empty">Carregando itens...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="os-total-bar">
+          <span>Total do Orçamento:</span>
+          <strong id="itens-os-total">R$ 0,00</strong>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="modal-itens-os">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts JS da Aplicação (ES Modules) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

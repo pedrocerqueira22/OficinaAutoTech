@@ -1,0 +1,17 @@
+# Diretórios de dependências
+node_modules/
+
+# Variáveis de ambiente sensíveis
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db

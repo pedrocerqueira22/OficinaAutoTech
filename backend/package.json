@@ -1,0 +1,21 @@
+{
+  "name": "autotech-center-backend",
+  "version": "1.0.0",
+  "description": "API REST para AutoTech Center (Node.js, Express, PostgreSQL)",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node tests/api_test.js"
+  },
+  "keywords": ["express", "postgresql", "neon", "etl", "data-warehouse", "oficina"],
+  "author": "Equipe AutoTech Center",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
