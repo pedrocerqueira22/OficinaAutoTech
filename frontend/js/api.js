@@ -1,6 +1,6 @@
 // Centralizador de chamadas HTTP (Fetch API) e utilitários de UI
 
-const API_BASE = '/api';
+const API_BASE = 'https://oficinaautotech.onrender.com/api';
 
 export const api = {
   async get(endpoint) {
